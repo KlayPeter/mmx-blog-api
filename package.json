@@ -1,0 +1,39 @@
+{
+  "name": "mmx-blog-api",
+  "version": "1.0.0",
+  "description": "博客系统后端API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:init": "mysql -u root -p < db_init.sql",
+    "db:image-tables": "mysql -u root -p < db_image_tables.sql",
+    "db:image-samples": "mysql -u root -p < db_image_sample_data.sql",
+    "create-sample-images": "node create-sample-images-direct.js"
+  },
+  "keywords": [
+    "blog",
+    "api",
+    "nodejs",
+    "mysql",
+    "sequelize"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.8.4",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.2.0",
+    "sequelize": "^6.30.0",
+    "sharp": "^0.33.1"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}

@@ -1,0 +1,575 @@
+{
+  "info": {
+    "_postman_id": "99f5a32d-a112-4728-9457-8e1e77a9c4d5",
+    "name": "MMX-Blog API",
+    "description": "MMX博客系统的API集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "认证API",
+      "item": [
+        {
+          "name": "用户登录",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"管理员用户名\",\n    \"password\": \"密码\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            },
+            "description": "用户登录API，成功后会返回token和用户信息"
+          },
+          "response": []
+        },
+        {
+          "name": "修改网站信息",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"管理员名称\",\n    \"password\": \"新密码（可选）\",\n    \"avatar\": \"头像URL\",\n    \"introduce\": \"简介\",\n    \"desc\": \"描述\",\n    \"github\": \"GitHub链接\",\n    \"gitee\": \"Gitee链接\",\n    \"recode\": \"备案号\",\n    \"websiteAddress\": \"网站地址\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/changeWebsiteMes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "changeWebsiteMes"]
+            },
+            "description": "修改网站信息API，需要认证"
+          },
+          "response": []
+        }
+      ],
+      "description": "与用户认证相关的接口"
+    },
+    {
+      "name": "文章API",
+      "item": [
+        {
+          "name": "获取所有文章",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"page\": 1,\n    \"pageSize\": 10,\n    \"category\": \"\",\n    \"tag\": \"\",\n    \"search\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/getArticleAllContent",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "articles", "getArticleAllContent"]
+            },
+            "description": "获取文章列表API，支持分页、分类筛选、标签筛选和搜索"
+          },
+          "response": []
+        },
+        {
+          "name": "添加文章",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"文章标题\",\n    \"content\": \"文章内容\",\n    \"desc\": \"文章描述\",\n    \"cover\": \"封面图片URL\",\n    \"category_id\": 1,\n    \"tags\": [1, 2, 3]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/addArticle",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "articles", "addArticle"]
+            },
+            "description": "添加文章API，需要认证"
+          },
+          "response": []
+        },
+        {
+          "name": "上传图片(旧)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/uploadImg",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "uploadImg"]
+            },
+            "description": "上传文章图片API，需要认证"
+          },
+          "response": []
+        },
+        {
+          "name": "删除图片(旧)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"imgUrl\": \"图片URL\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/deleteUploadImg",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "deleteUploadImg"]
+            },
+            "description": "删除文章图片API"
+          },
+          "response": []
+        }
+      ],
+      "description": "与文章相关的接口"
+    },
+    {
+      "name": "图床API(新)",
+      "item": [
+        {
+          "name": "上传图片",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "folder_id",
+                  "value": "1",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "is_public",
+                  "value": "true",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/upload",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "upload"]
+            },
+            "description": "上传单张图片，可以指定保存的文件夹和是否公开"
+          },
+          "response": []
+        },
+        {
+          "name": "批量上传图片",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "folder_id",
+                  "value": "1",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "is_public",
+                  "value": "true",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/upload/batch",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "upload", "batch"]
+            },
+            "description": "批量上传图片，可以指定保存的文件夹和是否公开"
+          },
+          "response": []
+        },
+        {
+          "name": "获取图片列表",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"page\": 1,\n    \"pageSize\": 20,\n    \"folder_id\": null,\n    \"search\": \"\",\n    \"sort\": {\n        \"field\": \"createdAt\",\n        \"order\": \"desc\"\n    }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "list"]
+            },
+            "description": "获取图片列表，支持分页、文件夹筛选和搜索"
+          },
+          "response": []
+        },
+        {
+          "name": "获取图片详情",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/detail",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "detail"]
+            },
+            "description": "获取图片详细信息"
+          },
+          "response": []
+        },
+        {
+          "name": "更新图片信息",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"id\": 1,\n    \"original_name\": \"新名称.jpg\",\n    \"is_public\": true,\n    \"folder_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/update",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "update"]
+            },
+            "description": "更新图片信息，如名称、权限和所属文件夹"
+          },
+          "response": []
+        },
+        {
+          "name": "删除图片",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/delete",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "delete"]
+            },
+            "description": "删除单张图片"
+          },
+          "response": []
+        },
+        {
+          "name": "批量删除图片",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ids\": [1, 2, 3]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/delete/batch",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "delete", "batch"]
+            },
+            "description": "批量删除多张图片"
+          },
+          "response": []
+        },
+        {
+          "name": "创建文件夹",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"新文件夹\",\n    \"description\": \"文件夹描述\",\n    \"parent_id\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/folder/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "folder", "create"]
+            },
+            "description": "创建新的图片文件夹"
+          },
+          "response": []
+        },
+        {
+          "name": "获取文件夹列表",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"parent_id\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/folder/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "folder", "list"]
+            },
+            "description": "获取图片文件夹列表"
+          },
+          "response": []
+        },
+        {
+          "name": "更新文件夹",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"id\": 1,\n    \"name\": \"更新后的文件夹名称\",\n    \"description\": \"更新后的描述\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/folder/update",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "folder", "update"]
+            },
+            "description": "更新文件夹信息"
+          },
+          "response": []
+        },
+        {
+          "name": "删除文件夹",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"id\": 2,\n    \"move_images_to\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/folder/delete",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "folder", "delete"]
+            },
+            "description": "删除文件夹，可以指定将该文件夹中的图片移动到其他文件夹"
+          },
+          "response": []
+        },
+        {
+          "name": "获取图床统计信息",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/image/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "image", "stats"]
+            },
+            "description": "获取图床统计信息，包括图片数量、存储空间等"
+          },
+          "response": []
+        }
+      ],
+      "description": "与图床相关的接口"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
